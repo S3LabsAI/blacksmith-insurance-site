@@ -548,6 +548,21 @@ address { font-style: normal; }
 
 /* ---------- process ---------- */
 
+/* ---------- reviews (JotForm Google reviews widget) ---------- */
+
+.reviews {
+  padding: 104px var(--gutter);
+  background: var(--bone);
+  border-top: 1px solid var(--line);
+}
+/* The widget draws its own dark panel and heading. The wrapper rounds it like
+   the site's other cards and holds the space while the script loads. */
+.reviews-widget {
+  min-height: 320px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
 .process {
   padding: 96px var(--gutter);
   background: var(--bone-3);
@@ -1115,6 +1130,7 @@ address { font-style: normal; }
   .about,
   .quote { padding: 76px var(--gutter); }
   .process { padding: 72px var(--gutter); }
+  .reviews { padding: 76px var(--gutter); }
 
   .section-head { margin-bottom: 40px; }
   .why-title { margin-bottom: 36px; }
