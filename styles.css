@@ -551,10 +551,17 @@ address { font-style: normal; }
 /* ---------- reviews (JotForm Google reviews widget) ---------- */
 
 .reviews {
-  /* Matches the widget's own dark-mode panel color (set in JotForm), so the
-     panel reads as a full-width band. If the widget color changes, change this. */
-  background: #131620;
+  background: var(--ink-2);  /* same dark as the "why" section */
   padding: 72px var(--gutter);
+}
+/* The widget ships a blue-black dark theme. These rules repaint its panel and
+   cards in the site's dark, using the widget's own jf-* class names. If JotForm
+   renames those classes the widget falls back to its default colors. */
+.reviews .jf-reviews-widget { background: transparent !important; }
+.reviews .jf-reviews-header-card,
+.reviews .jf-reviews-card,
+.reviews .jf-google-reviews-cta:not(.jf-reviews-button) {
+  background-image: linear-gradient(#333D41 0%, var(--ink-2) 100%) !important;
 }
 /* Holds the space while the widget script loads, so the page doesn't jump. */
 .reviews-widget { min-height: 320px; }
