@@ -551,17 +551,13 @@ address { font-style: normal; }
 /* ---------- reviews (JotForm Google reviews widget) ---------- */
 
 .reviews {
-  padding: 104px var(--gutter);
-  background: var(--bone);
-  border-top: 1px solid var(--line);
+  /* Matches the widget's own dark-mode panel color (set in JotForm), so the
+     panel reads as a full-width band. If the widget color changes, change this. */
+  background: #131620;
+  padding: 72px var(--gutter);
 }
-/* The widget draws its own dark panel and heading. The wrapper rounds it like
-   the site's other cards and holds the space while the script loads. */
-.reviews-widget {
-  min-height: 320px;
-  border-radius: var(--radius);
-  overflow: hidden;
-}
+/* Holds the space while the widget script loads, so the page doesn't jump. */
+.reviews-widget { min-height: 320px; }
 
 .process {
   padding: 96px var(--gutter);
@@ -1130,7 +1126,7 @@ address { font-style: normal; }
   .about,
   .quote { padding: 76px var(--gutter); }
   .process { padding: 72px var(--gutter); }
-  .reviews { padding: 76px var(--gutter); }
+  .reviews { padding: 48px var(--gutter); }
 
   .section-head { margin-bottom: 40px; }
   .why-title { margin-bottom: 36px; }
