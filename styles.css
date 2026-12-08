@@ -1020,7 +1020,13 @@ address { font-style: normal; }
 
 /* ---------- licensed agents ---------- */
 
-.agents { padding: 104px var(--gutter) 112px; background: var(--bone); }
+/* Sits straight under the owner section (bone), so it takes the band color to
+   keep the two apart. */
+.agents {
+  padding: 104px var(--gutter) 112px;
+  background: var(--bone-3);
+  border-top: 1px solid var(--line);
+}
 .agents-head {
   display: flex;
   flex-wrap: wrap;
@@ -1056,6 +1062,16 @@ address { font-style: normal; }
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
+}
+/* With an even number of agent cards the contact card would sit alone in the
+   last row beside an empty cell, so there it spans the row instead. */
+@media (min-width: 1025px) {
+  .agent-grid > .team-contact:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 48px;
+  }
 }
 .team-contact .eyebrow-rule { margin-bottom: 16px; }
 .team-contact h3 { font-size: 36px; line-height: 1.1; margin: 0 0 16px; }
